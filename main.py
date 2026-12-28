@@ -168,6 +168,10 @@ class FrameObject3D:
             shade1 = shade(depth1)
             shade2 = shade(depth2)
             scr.bresenham(v1, v2, color=(shade1,) * 3, end_color=(shade2,) * 3)
+            
+        for v in projectedVerticies:
+            p = scr._to_screen(v)
+            scr.colors[p.y][p.x] = (255, 105, 180)
     
     @staticmethod
     def _project_point(p: vec3, focalLength=1.0):
